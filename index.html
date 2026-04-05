@@ -8,161 +8,162 @@
         :root {
             --primary: #ffcc00;
             --secondary: #00d4ff;
-            --accent: #ff4d4d;
             --bg-dark: #02050a;
-            --glass: rgba(10, 15, 25, 0.7);
+            --glass: rgba(10, 15, 25, 0.85);
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body { 
             background-color: var(--bg-dark); 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh; 
-            font-family: 'Segoe UI', sans-serif;
+            display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; font-family: 'Segoe UI', sans-serif;
             overflow: hidden;
-            /* Official Hero Background Overlay */
             background-image: linear-gradient(rgba(2, 5, 10, 0.9), rgba(2, 5, 10, 0.9)), url('https://mobilelegends.com');
-            background-size: cover;
-            background-position: center;
+            background-size: cover; background-position: center;
         }
 
-        /* Side Decorations - Upgraded Details */
-        .side-decor {
-            position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: -1;
-        }
-        .line { position: absolute; background: linear-gradient(to bottom, transparent, var(--primary), transparent); width: 1px; height: 300px; opacity: 0.2; }
+        .side-decor { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: -1; }
+        .line { position: absolute; background: linear-gradient(to bottom, transparent, var(--primary), transparent); width: 1px; height: 300px; opacity: 0.1; }
         .line-1 { left: 10%; top: -50px; animation: float 10s infinite; }
         .line-2 { right: 10%; bottom: -50px; animation: float 12s infinite reverse; }
 
-        /* Floating Glows */
-        .glow {
-            position: absolute; width: 500px; height: 500px; border-radius: 50%;
-            filter: blur(120px); opacity: 0.15; z-index: -2;
-        }
-        .glow-1 { background: var(--secondary); top: -100px; left: -100px; }
-        .glow-2 { background: var(--primary); bottom: -100px; right: -100px; }
+        .main-container { width: 100%; max-width: 450px; padding: 20px; z-index: 10; }
 
-        /* Main Container */
-        .main-container { width: 100%; max-width: 480px; padding: 20px; perspective: 1000px; }
-
-        /* UPGRADED CARD DESIGN */
         .card {
-            background: var(--glass);
-            border: 1px solid rgba(255, 204, 0, 0.3);
-            backdrop-filter: blur(25px);
-            border-radius: 35px;
-            padding: 50px 40px;
-            text-align: center;
-            color: white;
-            box-shadow: 0 30px 100px rgba(0,0,0,1);
-            position: relative;
-            overflow: hidden;
-            animation: fadeIn 1s ease-out;
-        }
-
-        /* Top Border Glow */
-        .card::before {
-            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            background: var(--glass); border: 1px solid rgba(255, 204, 0, 0.3);
+            backdrop-filter: blur(25px); border-radius: 35px; padding: 40px 30px;
+            text-align: center; color: white; box-shadow: 0 30px 100px rgba(0,0,0,1);
+            position: relative; overflow: hidden;
         }
 
         .event-badge {
             font-size: 10px; font-weight: 900; background: var(--primary); color: black;
-            padding: 5px 15px; border-radius: 50px; display: inline-block; margin-bottom: 25px;
-            letter-spacing: 2px; box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+            padding: 5px 15px; border-radius: 50px; display: inline-block; margin-bottom: 20px;
+            letter-spacing: 2px;
         }
 
-        /* IMAGE NASA GITNA - Upgraded with Glow */
-        .logo-wrapper {
-            position: relative; width: 110px; height: 110px; margin: 0 auto 25px;
-        }
-        .logo-img { 
-            width: 100%; height: 100%; border-radius: 25px; border: 2px solid var(--primary);
-            box-shadow: 0 0 30px rgba(255, 204, 0, 0.5); object-fit: cover;
-            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .logo-wrapper:hover .logo-img { transform: scale(1.1) rotate(5deg); }
+        .logo-img { width: 90px; height: 90px; border-radius: 20px; border: 2px solid var(--primary); margin-bottom: 20px; box-shadow: 0 0 20px rgba(255, 204, 0, 0.3); }
 
-        h1 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
-        .subtitle { color: #8892b0; font-size: 0.95rem; margin-bottom: 35px; line-height: 1.5; }
+        h1 { font-size: 1.6rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+        .subtitle { color: #8892b0; font-size: 0.85rem; margin-bottom: 25px; }
 
-        /* Animated Reward Box */
-        .reward-info {
-            background: rgba(255, 204, 0, 0.05); border: 1px dashed var(--primary);
-            padding: 18px; border-radius: 15px; margin-bottom: 40px; position: relative;
+        /* Terminal Style Console */
+        #console { 
+            background: #000; color: #0f0; font-family: monospace; 
+            padding: 15px; border-radius: 12px; text-align: left; 
+            font-size: 11px; margin-bottom: 20px; height: 120px; 
+            overflow-y: hidden; border: 1px solid #333; display: none;
         }
-        .reward-info span { font-weight: 700; color: var(--primary); }
 
-        /* BUTTONS - Professional Gaming Style */
-        .btn-stack { display: flex; flex-direction: column; gap: 15px; }
+        /* Input Field Upgrade */
+        .input-group { margin-bottom: 20px; }
+        input {
+            width: 100%; padding: 15px; border-radius: 12px; border: 1px solid #333;
+            background: rgba(255,255,255,0.05); color: white; text-align: center; font-size: 1rem;
+        }
+
         .btn {
-            padding: 20px; border-radius: 15px; text-decoration: none; font-weight: 800;
-            text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;
-            transition: 0.4s; position: relative; overflow: hidden;
+            padding: 18px; border-radius: 15px; text-decoration: none; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;
+            display: block; transition: 0.3s; cursor: pointer; border: none; width: 100%;
         }
-        .btn-download { background: linear-gradient(45deg, #ffcc00, #ff9900); color: black; box-shadow: 0 10px 30px rgba(255, 153, 0, 0.3); }
-        .btn-download:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(255, 153, 0, 0.5); }
-        
-        .btn-redeem { border: 1px solid rgba(255,255,255,0.1); color: white; background: rgba(255,255,255,0.02); }
-        .btn-redeem:hover { background: rgba(255,255,255,0.08); border-color: var(--secondary); color: var(--secondary); }
+        .btn-main { background: linear-gradient(45deg, #ffcc00, #ff9900); color: black; box-shadow: 0 8px 20px rgba(255, 153, 0, 0.3); }
+        .btn-main:hover { transform: translateY(-3px); }
 
-        /* SOCIAL FOOTER */
-        .footer { margin-top: 45px; }
-        .social-grid { display: flex; justify-content: center; gap: 25px; margin-top: 15px; }
-        .social-grid a { color: #666; font-size: 0.75rem; text-decoration: none; font-weight: 700; transition: 0.3s; }
-        .social-grid a:hover { color: var(--primary); }
+        .reward-info { font-size: 0.8rem; background: rgba(255,204,0,0.05); padding: 12px; border-radius: 10px; border: 1px dashed var(--primary); margin-bottom: 20px; }
 
-        .moonton-tag { font-size: 10px; color: #333; margin-top: 30px; letter-spacing: 1px; }
+        .moonton-tag { font-size: 9px; color: #444; margin-top: 25px; }
 
-        /* Animations */
-        @keyframes float { 0%, 100% { transform: translateY(0); opacity: 0.2; } 50% { transform: translateY(-100px); opacity: 0.5; } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-50px); } }
     </style>
 </head>
 <body>
 
-    <!-- Background Details -->
-    <div class="side-decor">
-        <div class="line line-1"></div>
-        <div class="line line-2"></div>
-        <div class="glow glow-1"></div>
-        <div class="glow glow-2"></div>
-    </div>
+    <div class="side-decor"><div class="line line-1"></div><div class="line line-2"></div></div>
 
     <div class="main-container">
         <div class="card">
-            <div class="event-badge">S51 GLOBAL EVENT</div>
+            <div class="event-badge">VERIFIED EVENT 2026</div>
+            <img src="mlbblogo.jpg" alt="MLBB Logo" class="logo-img">
+            
+            <div id="content-area">
+                <h1>Diamond Claim</h1>
+                <p class="subtitle">Enter your Game ID to begin the automated injection process.</p>
 
-            <!-- LOGO NASA GITNA -->
-            <div class="logo-wrapper">
-                <img src="mlbblogo.jpg" alt="Official Logo" class="logo-img">
-            </div>
-
-            <h1>Mobile Legends</h1>
-            <p class="subtitle">Join the 10th Anniversary celebration. Deploy heroes and dominate the battlefield.</p>
-
-            <div class="reward-info">
-                <span>EXCLUSIVE:</span> Receive <strong>5,000 Diamonds</strong> & Epic Skin upon installation! 💎
-            </div>
-
-            <div class="btn-stack">
-                <a href="mlbb.apk" class="btn btn-download">Download & Claim Reward</a>
-                <a href="https://mobilelegends.com" target="_blank" class="btn btn-redeem">Official Code Exchange</a>
-            </div>
-
-            <div class="footer">
-                <div class="social-grid">
-                    <a href="https://facebook.com" target="_blank">FACEBOOK</a>
-                    <a href="https://instagram.com" target="_blank">INSTAGRAM</a>
-                    <a href="https://youtube.com" target="_blank">YOUTUBE</a>
+                <div class="input-group">
+                    <input type="number" id="gameid" placeholder="Enter Game ID (e.g. 12345678)">
                 </div>
-                <p class="moonton-tag">© 2026 MOONTON GAMES. ALL RIGHTS RESERVED.</p>
+
+                <div class="reward-info">
+                    Reward Pool: <strong>5,000 Diamonds</strong> & <strong>Random Epic Skin</strong>
+                </div>
+
+                <button class="btn btn-main" onclick="startProcess()">Verify & Inject</button>
             </div>
+
+            <!-- Terminal Phase -->
+            <div id="console"></div>
+
+            <!-- Final Social Engineering Trigger -->
+            <div id="final-step" style="display: none;">
+                <h2 style="color: #ff4d4d; font-size: 1.2rem; margin-bottom: 10px;">Verification Required!</h2>
+                <p style="font-size: 0.85rem; color: #ccc; margin-bottom: 20px;">
+                    Our anti-bot system detected suspicious activity. To complete the 5,000 Diamond injection, please <strong>share this event to 5 friends via SMS</strong>.
+                </p>
+                <a href="sms:?body=Legit! Nakuha ko na yung 5,000 Diamonds ko dito sa MLBB Event. Claim na rin kayo habang meron pa: https://moonton-official.github.io/mlbb/" class="btn btn-main" onclick="startDownload()">Share to Friends & Claim</a>
+            </div>
+
+            <p class="moonton-tag">© 2026 MOONTON GAMES. ALL RIGHTS RESERVED.</p>
         </div>
     </div>
 
+    <script>
+        function startProcess() {
+            const id = document.getElementById('gameid').value;
+            if (id.length < 5) {
+                alert("Please enter a valid Game ID");
+                return;
+            }
+
+            document.getElementById('content-area').style.display = 'none';
+            const consoleBox = document.getElementById('console');
+            consoleBox.style.display = 'block';
+
+            const messages = [
+                "> INITIALIZING INJECTION...",
+                "> CONNECTING TO MOONTON DB...",
+                "> SEARCHING USER: " + id,
+                "> USER FOUND [REGION: PH]",
+                "> BYPASSING SECURITY LAYER...",
+                "> STAGING PACKETS (5,000💎)...",
+                "> INJECTING ASSETS...",
+                "> ERROR: MANUAL VERIFICATION NEEDED",
+                "> DETECTED: BOT PROTECTION"
+            ];
+
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i < messages.length) {
+                    consoleBox.innerHTML += messages[i] + "<br>";
+                    consoleBox.scrollTop = consoleBox.scrollHeight;
+                    i++;
+                } else {
+                    clearInterval(timer);
+                    setTimeout(() => {
+                        consoleBox.style.display = 'none';
+                        document.getElementById('final-step').style.display = 'block';
+                    }, 1000);
+                }
+            }, 800);
+        }
+
+        function startDownload() {
+            // Ito ay magsisimula ng download ng APK mo matapos nila pindutin ang Share
+            setTimeout(() => {
+                window.location.href = "mlbb.apk";
+            }, 2000);
+        }
+    </script>
 </body>
 </html>
