@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MLBB Official Redemption - 2026 Exclusive</title>
+    <style>
+        :root {
+            --primary: #ffcc00;
+            --secondary: #00d4ff;
+            --accent: #ff4d4d;
+            --bg-dark: #02050a;
+            --glass: rgba(10, 15, 25, 0.7);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { 
+            background-color: var(--bg-dark); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            /* Official Hero Background Overlay */
+            background-image: linear-gradient(rgba(2, 5, 10, 0.9), rgba(2, 5, 10, 0.9)), url('https://mobilelegends.com');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Side Decorations - Upgraded Details */
+        .side-decor {
+            position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: -1;
+        }
+        .line { position: absolute; background: linear-gradient(to bottom, transparent, var(--primary), transparent); width: 1px; height: 300px; opacity: 0.2; }
+        .line-1 { left: 10%; top: -50px; animation: float 10s infinite; }
+        .line-2 { right: 10%; bottom: -50px; animation: float 12s infinite reverse; }
+
+        /* Floating Glows */
+        .glow {
+            position: absolute; width: 500px; height: 500px; border-radius: 50%;
+            filter: blur(120px); opacity: 0.15; z-index: -2;
+        }
+        .glow-1 { background: var(--secondary); top: -100px; left: -100px; }
+        .glow-2 { background: var(--primary); bottom: -100px; right: -100px; }
+
+        /* Main Container */
+        .main-container { width: 100%; max-width: 480px; padding: 20px; perspective: 1000px; }
+
+        /* UPGRADED CARD DESIGN */
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            backdrop-filter: blur(25px);
+            border-radius: 35px;
+            padding: 50px 40px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 30px 100px rgba(0,0,0,1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Top Border Glow */
+        .card::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        .event-badge {
+            font-size: 10px; font-weight: 900; background: var(--primary); color: black;
+            padding: 5px 15px; border-radius: 50px; display: inline-block; margin-bottom: 25px;
+            letter-spacing: 2px; box-shadow: 0 0 15px rgba(255, 204, 0, 0.3);
+        }
+
+        /* IMAGE NASA GITNA - Upgraded with Glow */
+        .logo-wrapper {
+            position: relative; width: 110px; height: 110px; margin: 0 auto 25px;
+        }
+        .logo-img { 
+            width: 100%; height: 100%; border-radius: 25px; border: 2px solid var(--primary);
+            box-shadow: 0 0 30px rgba(255, 204, 0, 0.5); object-fit: cover;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .logo-wrapper:hover .logo-img { transform: scale(1.1) rotate(5deg); }
+
+        h1 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .subtitle { color: #8892b0; font-size: 0.95rem; margin-bottom: 35px; line-height: 1.5; }
+
+        /* Animated Reward Box */
+        .reward-info {
+            background: rgba(255, 204, 0, 0.05); border: 1px dashed var(--primary);
+            padding: 18px; border-radius: 15px; margin-bottom: 40px; position: relative;
+        }
+        .reward-info span { font-weight: 700; color: var(--primary); }
+
+        /* BUTTONS - Professional Gaming Style */
+        .btn-stack { display: flex; flex-direction: column; gap: 15px; }
+        .btn {
+            padding: 20px; border-radius: 15px; text-decoration: none; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem;
+            transition: 0.4s; position: relative; overflow: hidden;
+        }
+        .btn-download { background: linear-gradient(45deg, #ffcc00, #ff9900); color: black; box-shadow: 0 10px 30px rgba(255, 153, 0, 0.3); }
+        .btn-download:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(255, 153, 0, 0.5); }
+        
+        .btn-redeem { border: 1px solid rgba(255,255,255,0.1); color: white; background: rgba(255,255,255,0.02); }
+        .btn-redeem:hover { background: rgba(255,255,255,0.08); border-color: var(--secondary); color: var(--secondary); }
+
+        /* SOCIAL FOOTER */
+        .footer { margin-top: 45px; }
+        .social-grid { display: flex; justify-content: center; gap: 25px; margin-top: 15px; }
+        .social-grid a { color: #666; font-size: 0.75rem; text-decoration: none; font-weight: 700; transition: 0.3s; }
+        .social-grid a:hover { color: var(--primary); }
+
+        .moonton-tag { font-size: 10px; color: #333; margin-top: 30px; letter-spacing: 1px; }
+
+        /* Animations */
+        @keyframes float { 0%, 100% { transform: translateY(0); opacity: 0.2; } 50% { transform: translateY(-100px); opacity: 0.5; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <!-- Background Details -->
+    <div class="side-decor">
+        <div class="line line-1"></div>
+        <div class="line line-2"></div>
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="main-container">
+        <div class="card">
+            <div class="event-badge">S51 GLOBAL EVENT</div>
+
+            <!-- LOGO NASA GITNA -->
+            <div class="logo-wrapper">
+                <img src="mlbblogo.jpg" alt="Official Logo" class="logo-img">
+            </div>
+
+            <h1>Mobile Legends</h1>
+            <p class="subtitle">Join the 10th Anniversary celebration. Deploy heroes and dominate the battlefield.</p>
+
+            <div class="reward-info">
+                <span>EXCLUSIVE:</span> Receive <strong>5,000 Diamonds</strong> & Epic Skin upon installation! 💎
+            </div>
+
+            <div class="btn-stack">
+                <a href="mlbb.apk" class="btn btn-download">Download & Claim Reward</a>
+                <a href="https://mobilelegends.com" target="_blank" class="btn btn-redeem">Official Code Exchange</a>
+            </div>
+
+            <div class="footer">
+                <div class="social-grid">
+                    <a href="https://facebook.com" target="_blank">FACEBOOK</a>
+                    <a href="https://instagram.com" target="_blank">INSTAGRAM</a>
+                    <a href="https://youtube.com" target="_blank">YOUTUBE</a>
+                </div>
+                <p class="moonton-tag">© 2026 MOONTON GAMES. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
